@@ -1,10 +1,4 @@
-import random
-import time
-print("Welcome to this Interactive Quiz!")
-print("You will be asked a series of questions. Try to answer them correctly!")
-
-def interactive_quiz():
-    questions = [
+questions = [
         {
             "question": "What is the capital of France?",
             "options": ["A) Berlin", "B) Madrid", "C) Paris", "D) Rome"],
@@ -117,29 +111,3 @@ def interactive_quiz():
             "answer": "B"
         }
     ]
-
-    score = 0
-    for i in range(10): 
-        options = random.choice(questions)
-        print(options["question"])
-
-        for option in options["options"]:
-            print(option)
-        
-        user_answer = input("Your answer (A/B/C/D): ").strip().upper()
-        if user_answer == options["answer"]:
-            print("Correct!")
-            score = score + 1
-            time.sleep(1)
-        else:
-            print(f"Wrong! The correct answer was {options['answer']}.")
-            time.sleep(2)
-    
-    print(f"\n Your final score is {score} out of 10.")
-
-while True:
-    interactive_quiz()
-    play_again = input("\n Do you want to play again? (yes/no): ").strip().lower()
-    if play_again != "yes":
-        print("Thanks for playing, Goodbye!")
-        break   
