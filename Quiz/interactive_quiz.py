@@ -5,15 +5,23 @@ import quizqs.quizqs as quizqs
 print("Welcome to this Interactive Quiz!")
 print("You will be asked a series of questions. Try to answer them correctly!")
 
+Qsize = int(input("How many questions would you like to answer? (1-15): "))
+if Qsize < 1 or Qsize > 15:
+    print("Invalid number of questions. Please choose a number between 1 and 15.")
+    Qsize = 10
+else:
+    print(f"You have chosen to answer {Qsize} questions. Let's begin!")
+    Qsize = Qsize
+
 
 def interactive_quiz():
     question_list = quizqs.questions
 
-    if len(question_list) < 10:
+    if len(question_list) < Qsize:
         print("Not enough questions available!")
         return
 
-    selected_questions = random.sample(question_list, 10)
+    selected_questions = random.sample(question_list, Qsize)
     score = 0
 
     for options in selected_questions:
@@ -33,7 +41,7 @@ def interactive_quiz():
             print(f"Wrong! The correct answer was {options['answer']}.")
             time.sleep(2)
 
-    print(f"\nYour final score is {score} out of 10.")
+    print(f"\nYour final score is {score} out of {Qsize}.")
 
 
 while True:
